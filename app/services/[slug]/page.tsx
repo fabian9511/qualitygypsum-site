@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { services, getService } from "@/lib/services";
 import { site } from "@/lib/site";
 import { serviceSchema, breadcrumbSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 import serviceContent from "@/lib/service-content.json";
 import JsonLd from "@/components/JsonLd";
 import { CTASection } from "@/components/Section";
@@ -24,11 +25,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = getService(slug);
   if (!service) return {};
-  return {
+  return pageMetadata({
     title: service.metaTitle,
     description: service.metaDescription,
-    alternates: { canonical: service.href },
-  };
+    path: service.href,
+  });
 }
 
 export default async function ServiceDetailPage({

@@ -8,6 +8,7 @@ import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import { CTASection } from "@/components/Section";
 import { ArrowRight } from "@/components/icons";
+import { openGraphDefaults } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -32,6 +33,7 @@ export async function generateMetadata({
     description,
     alternates: { canonical: `/${post.slug}/` },
     openGraph: {
+      ...openGraphDefaults,
       type: "article",
       title: seoTitle,
       description,

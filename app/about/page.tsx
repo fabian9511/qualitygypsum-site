@@ -5,6 +5,7 @@ import { site, values } from "@/lib/site";
 import { Check } from "@/components/icons";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 
 const aboutSchema = {
   "@context": "https://schema.org",
@@ -16,12 +17,12 @@ const aboutSchema = {
   isPartOf: { "@id": `${site.domain}/#website` },
 };
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About | Calgary Drywall Contractor",
   description:
     "Quality Gypsum Services is a Calgary drywall contractor built on quality, honesty, and trust, with over 10 years of drywall, framing, and insulation work.",
-  alternates: { canonical: "/about/" },
-};
+  path: "/about/",
+});
 
 export default function AboutPage() {
   return (

@@ -4,13 +4,14 @@ import { PageHero, CTASection } from "@/components/Section";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import { site } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "T-Bar Ceiling Calculator (Free)",
   description:
     "Free T-bar (acoustical ceiling) calculator. Estimate ceiling tiles, main runners, cross tees, and wall angle for your Calgary project in seconds.",
-  alternates: { canonical: "/services/t-bar-calculator/" },
-};
+  path: "/services/t-bar-calculator/",
+});
 
 const faqs = [
   {

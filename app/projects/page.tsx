@@ -7,13 +7,14 @@ import { commercialProjects, residentialProjects, type ListedProject } from "@/l
 import { ArrowRight } from "@/components/icons";
 import { breadcrumbSchema, collectionSchema } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Drywall Projects in Calgary",
   description:
     "Drywall projects by Quality Gypsum Services across Calgary and area: commercial builds, tenant improvements, warehouses, schools, and custom homes.",
-  alternates: { canonical: "/projects/" },
-};
+  path: "/projects/",
+});
 
 export default function ProjectsPage() {
   return (

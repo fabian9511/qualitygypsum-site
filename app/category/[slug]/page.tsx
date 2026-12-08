@@ -4,6 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { postsByDate, type Post } from "@/lib/blog";
 import { breadcrumbSchema } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import { PageHero, CTASection } from "@/components/Section";
 import { ArrowRight } from "@/components/icons";
@@ -16,43 +17,43 @@ const CATEGORIES: Record<string, Cat> = {
   blog: {
     name: "Blog",
     description:
-      "Drywall, framing, insulation, and basement development advice from Quality Gypsum Services in Calgary.",
+      "Every article from Quality Gypsum Services: drywall, steel stud framing, insulation, ceilings, and basement development advice for Calgary.",
     select: () => true,
   },
   drywall: {
     name: "Drywall",
-    description: "Drywall installation, taping, finishing, and repair articles for Calgary homes and businesses.",
+    description: "Drywall installation, taping, finishing, and repair articles for Calgary homes and businesses, written by the crews at Quality Gypsum Services.",
     select: (p) => p.category === "Drywall",
   },
   construction: {
     name: "Construction",
-    description: "Construction and renovation insight from a working Calgary drywall contractor.",
+    description: "Construction and renovation insight from Quality Gypsum Services, a working Calgary drywall contractor: planning, budgets, and what to expect on site.",
     select: (p) => p.category === "Construction",
   },
   insulation: {
     name: "Insulation",
-    description: "Insulation and spray foam guidance for energy-efficient, comfortable Calgary buildings.",
+    description: "Insulation and spray foam guidance for energy-efficient, comfortable Calgary homes and buildings, from the Quality Gypsum Services insulation crews.",
     select: (p) => p.category === "Insulation",
   },
   taping: {
     name: "Taping",
-    description: "Drywall taping and mudding — levels of finish and how to get a flawless wall.",
+    description: "Drywall taping and mudding articles from Quality Gypsum Services: levels of finish, tools, and how our Calgary crews get a flawless wall.",
     select: (p) =>
       ["different-levels-of-drywall-taping", "proper-drywall-taping-mudding"].includes(p.slug),
   },
   "fire-rating": {
     name: "Fire Rating",
-    description: "Fire-rated drywall and wall assemblies for safe, code-compliant Calgary projects.",
+    description: "Fire-rated drywall and wall assemblies explained by Quality Gypsum Services: ratings, materials, and code-compliant details for Calgary projects.",
     select: (p) => p.category === "Fire Rating",
   },
   "steel-stud-framing": {
     name: "Steel Stud Framing",
-    description: "Steel stud framing for commercial and residential interiors in Calgary.",
+    description: "Steel stud framing articles for commercial and residential interiors in Calgary: layout, shop drawings, and installation by Quality Gypsum Services.",
     select: (p) => p.category === "Steel Stud Framing",
   },
   sprayfoam: {
     name: "Spray Foam",
-    description: "Spray foam and loosefill insulation for Calgary homes — benefits and installation.",
+    description: "Spray foam and loosefill insulation for Calgary homes and buildings: benefits, R-values, and installation advice from Quality Gypsum Services.",
     select: (p) =>
       ["know-about-spray-foam-insulation", "loosefill-insulation"].includes(p.slug),
   },
@@ -73,9 +74,11 @@ export async function generateMetadata({
   const cat = CATEGORIES[slug];
   if (!cat) return {};
   return {
-    title: `${cat.name} Articles`,
-    description: cat.description,
-    alternates: { canonical: `/category/${slug}/` },
+    ...pageMetadata({
+      title: `${cat.name} Articles`,
+      description: cat.description,
+      path: `/category/${slug}/`,
+    }),
     // Thin archive pages: keep them resolving (200) but out of the index so they
     // don't compete with the posts and service pages.
     robots: { index: false, follow: true },

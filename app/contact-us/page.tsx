@@ -5,13 +5,14 @@ import { site } from "@/lib/site";
 import { Phone, Mail, MapPin, Clock } from "@/components/icons";
 import { breadcrumbSchema, contactPageSchema } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Free Drywall Quote in Calgary",
   description:
     "Get a free, no-obligation drywall quote in Calgary. Call (403) 809-2908, email info@qualitygypsum.ca, or send Quality Gypsum Services your project details.",
-  alternates: { canonical: "/contact-us/" },
-};
+  path: "/contact-us/",
+});
 
 export default function ContactPage() {
   return (
