@@ -9,6 +9,7 @@ import { services } from "@/lib/services";
 import { site } from "@/lib/site";
 import { breadcrumbSchema } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
+import { openGraphDefaults } from "@/lib/seo";
 
 // Map scope lines to the service pages they belong to, so every project links
 // back to the services it demonstrates.
@@ -45,6 +46,7 @@ export async function generateMetadata({
     description: description.length > 158 ? description.slice(0, 155).replace(/\s+\S*$/, "") + "…" : description,
     alternates: { canonical: project.href },
     openGraph: {
+      ...openGraphDefaults,
       type: "article",
       title: `${project.title} | Quality Gypsum Services`,
       description: project.excerpt,
