@@ -5,25 +5,11 @@ import { notFound } from "next/navigation";
 import { projects, getProject } from "@/lib/projects";
 import { CTASection } from "@/components/Section";
 import { ArrowRight, Check } from "@/components/icons";
-import { services } from "@/lib/services";
 import { site } from "@/lib/site";
 import { breadcrumbSchema } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import { openGraphDefaults } from "@/lib/seo";
-
-// Map scope lines to the service pages they belong to, so every project links
-// back to the services it demonstrates.
-function relatedServices(scope: string[]) {
-  const text = scope.join(" ").toLowerCase();
-  return services.filter((s) => {
-    if (s.slug === "steel-stud-framing") return /stud|framing|partition/.test(text);
-    if (s.slug === "insulation") return /insulation|spray foam/.test(text);
-    if (s.slug === "drywall") return /drywall|taping|level|finish/.test(text);
-    if (s.slug === "acoustical-ceilings") return /ceiling|t-bar|acoustical/.test(text);
-    if (s.slug === "basement-development") return /basement|suite/.test(text);
-    return false;
-  });
-}
+import { servicesForScope, moreProjects } from "@/lib/related";
 
 export const dynamicParams = false;
 
@@ -65,8 +51,8 @@ export default async function ProjectDetailPage({
   const project = getProject(slug);
   if (!project) notFound();
 
-  const more = projects.filter((p) => p.slug !== project.slug).slice(0, 3);
-  const related = relatedServices(project.scope);
+  const more = moreProjects(project.slug);
+  const related = servicesForScope(project.scope);
   const crumbs = breadcrumbSchema([
     { name: "Home", path: "/" },
     { name: "Projects", path: "/projects/" },
