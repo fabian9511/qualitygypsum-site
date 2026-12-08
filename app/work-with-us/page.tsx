@@ -4,13 +4,14 @@ import { site } from "@/lib/site";
 import { Check, Mail, Phone } from "@/components/icons";
 import { breadcrumbSchema } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Careers & Trade Partners, Calgary",
   description:
     "Drywall, taping, framing, and insulation jobs in Calgary. Quality Gypsum Services hires skilled tradespeople full time and works with reliable trade partners.",
-  alternates: { canonical: "/work-with-us/" },
-};
+  path: "/work-with-us/",
+});
 
 export default function WorkWithUsPage() {
   return (

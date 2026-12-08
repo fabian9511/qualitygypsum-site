@@ -13,6 +13,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import { localBusinessSchema, websiteSchema } from "@/lib/schema";
+import { openGraphDefaults } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -33,21 +34,11 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/" },
   openGraph: {
-    type: "website",
-    locale: "en_CA",
-    url: site.domain,
-    siteName: site.name,
+    ...openGraphDefaults,
+    url: "/",
     title: "Quality Gypsum Services | Drywall Contractor in Calgary",
     description:
       "Commercial and residential drywall, framing, insulation, and ceilings across Calgary and surrounding areas.",
-    images: [
-      {
-        url: "/images/plans-review.jpg",
-        width: 1600,
-        height: 1067,
-        alt: "Quality Gypsum Services crew reviewing plans on a Calgary jobsite",
-      },
-    ],
   },
   twitter: { card: "summary_large_image" },
   formatDetection: { telephone: false, email: false, address: false },

@@ -6,13 +6,14 @@ import { postsByDate } from "@/lib/blog";
 import { ArrowRight } from "@/components/icons";
 import { breadcrumbSchema, collectionSchema } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Drywall Blog & Guides, Calgary",
   description:
     "Practical drywall, framing, insulation, and basement development advice from Quality Gypsum Services, a working Calgary drywall contractor.",
-  alternates: { canonical: "/blog/" },
-};
+  path: "/blog/",
+});
 
 function formatDate(iso: string) {
   return new Date(iso + "T00:00:00").toLocaleDateString("en-CA", {

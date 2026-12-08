@@ -3,12 +3,14 @@ import { PageHero } from "@/components/Section";
 import { site } from "@/lib/site";
 import { breadcrumbSchema } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms of Service",
-  description: "The terms governing your use of the Quality Gypsum Services Ltd. website.",
-  alternates: { canonical: "/terms-of-service/" },
-};
+  description:
+    "Terms for using the Quality Gypsum Services website: what the content is for, how quotes and estimates work, and how to reach our Calgary drywall team.",
+  path: "/terms-of-service/",
+});
 
 export default function TermsPage() {
   return (

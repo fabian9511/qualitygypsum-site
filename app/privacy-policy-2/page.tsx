@@ -3,12 +3,14 @@ import { PageHero } from "@/components/Section";
 import { site } from "@/lib/site";
 import { breadcrumbSchema } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
-  description: "How Quality Gypsum Services Ltd. collects, uses, and protects your information.",
-  alternates: { canonical: "/privacy-policy-2/" },
-};
+  description:
+    "How Quality Gypsum Services in Calgary collects, uses, and protects the details you share when you request a drywall quote or contact us through this site.",
+  path: "/privacy-policy-2/",
+});
 
 export default function PrivacyPage() {
   return (

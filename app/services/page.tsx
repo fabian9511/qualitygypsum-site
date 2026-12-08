@@ -5,13 +5,14 @@ import { services } from "@/lib/services";
 import { ArrowRight, Ruler, Shield, Layers, Grid, Home as HomeIcon } from "@/components/icons";
 import { breadcrumbSchema } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Drywall Services in Calgary",
   description:
     "Drywall services in Calgary for homes and commercial projects: steel stud framing, insulation, spray foam, drywall and taping, acoustical ceilings, basements.",
-  alternates: { canonical: "/services/" },
-};
+  path: "/services/",
+});
 
 const icons: Record<string, React.ComponentType<{ width?: number; height?: number; className?: string }>> = {
   "steel-stud-framing": Ruler,
