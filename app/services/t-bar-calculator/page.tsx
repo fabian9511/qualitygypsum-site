@@ -5,6 +5,10 @@ import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
+import Link from "next/link";
+import { getPost } from "@/lib/blog";
+import { tBarPostSlug } from "@/lib/related";
+import { ArrowRight } from "@/components/icons";
 
 export const metadata: Metadata = pageMetadata({
   title: "T-Bar Ceiling Calculator (Free)",
@@ -46,6 +50,7 @@ const toolSchema = {
 };
 
 export default function TBarCalculatorPage() {
+  const tBarPost = getPost(tBarPostSlug);
   return (
     <>
       <JsonLd
@@ -91,6 +96,37 @@ export default function TBarCalculatorPage() {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Read next */}
+      <section className="border-t border-line bg-white">
+        <div className="container-x py-12">
+          <h2 className="text-2xl text-ink">Read next</h2>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            {tBarPost && (
+              <Link
+                href={`/${tBarPost.slug}/`}
+                className="group rounded-2xl border border-line bg-paper p-5 transition hover:-translate-y-1 hover:shadow-[var(--shadow-card)]"
+              >
+                <span className="text-xs font-semibold uppercase tracking-widest text-accent-dark">From the blog</span>
+                <h3 className="mt-2 text-base text-ink group-hover:text-accent-dark">{tBarPost.seoTitle ?? tBarPost.title}</h3>
+                <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-muted">
+                  Read <ArrowRight width={15} height={15} />
+                </span>
+              </Link>
+            )}
+            <Link
+              href="/services/acoustical-ceilings/"
+              className="group rounded-2xl border border-line bg-paper p-5 transition hover:-translate-y-1 hover:shadow-[var(--shadow-card)]"
+            >
+              <span className="text-xs font-semibold uppercase tracking-widest text-accent-dark">Our service</span>
+              <h3 className="mt-2 text-base text-ink group-hover:text-accent-dark">Acoustical ceiling installation in Calgary</h3>
+              <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-muted">
+                Learn more <ArrowRight width={15} height={15} />
+              </span>
+            </Link>
           </div>
         </div>
       </section>

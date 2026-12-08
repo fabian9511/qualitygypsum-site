@@ -7,6 +7,7 @@ import { site } from "@/lib/site";
 import { serviceSchema, breadcrumbSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import serviceContent from "@/lib/service-content.json";
+import { projectsForService, postsForService } from "@/lib/related";
 import JsonLd from "@/components/JsonLd";
 import { CTASection } from "@/components/Section";
 import { ArrowRight, Phone, Mail } from "@/components/icons";
@@ -42,6 +43,8 @@ export default async function ServiceDetailPage({
   if (!service) notFound();
 
   const others = services.filter((s) => s.slug !== service.slug);
+  const relatedProjects = projectsForService(service.slug);
+  const reading = postsForService(service.slug);
   const content = (serviceContent as Record<string, string>)[service.slug];
 
   const schema = [
@@ -155,6 +158,80 @@ export default async function ServiceDetailPage({
           </aside>
         </div>
       </section>
+
+      {/* Related projects: the service in action */}
+      {relatedProjects.length > 0 && (
+        <section className="border-t border-line bg-white">
+          <div className="container-x py-16">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="eyebrow text-accent-dark">Our work</p>
+                <h2 className="mt-2 text-2xl text-ink">{service.shortTitle} projects</h2>
+              </div>
+              <Link
+                href="/projects/"
+                className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink hover:text-accent-dark"
+              >
+                All projects <ArrowRight width={15} height={15} />
+              </Link>
+            </div>
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {relatedProjects.map((p) => (
+                <Link
+                  key={p.slug}
+                  href={p.href}
+                  className="group overflow-hidden rounded-3xl border border-line bg-paper transition hover:-translate-y-1 hover:shadow-[var(--shadow-card)]"
+                >
+                  <div className="relative h-44 overflow-hidden">
+                    <Image
+                      sizes="(min-width: 1280px) 400px, (min-width: 640px) 50vw, 100vw"
+                      src={p.image}
+                      alt={`${p.title}: ${p.scope.join(", ").toLowerCase()} by Quality Gypsum Services`}
+                      width={800}
+                      height={534}
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                    <span className="absolute left-4 top-4 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white">
+                      {p.category}
+                    </span>
+                  </div>
+                  <div className="p-5">
+                    <h3 className="text-lg text-ink group-hover:text-accent-dark">{p.title}</h3>
+                    {p.location && <p className="mt-1 text-sm text-muted">{p.location}</p>}
+                    <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-ink">
+                      View project <ArrowRight width={15} height={15} />
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Related reading */}
+      {reading.length > 0 && (
+        <section className="border-t border-line bg-white">
+          <div className="container-x py-12">
+            <h2 className="text-2xl text-ink">Read next</h2>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {reading.map((p) => (
+                <Link
+                  key={p.slug}
+                  href={`/${p.slug}/`}
+                  className="group rounded-2xl border border-line bg-paper p-5 transition hover:-translate-y-1 hover:shadow-[var(--shadow-card)]"
+                >
+                  <span className="text-xs font-semibold uppercase tracking-widest text-accent-dark">From the blog</span>
+                  <h3 className="mt-2 text-base text-ink group-hover:text-accent-dark">{p.seoTitle ?? p.title}</h3>
+                  <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-muted">
+                    Read <ArrowRight width={15} height={15} />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Other services */}
       <section className="border-t border-line bg-paper">
